@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive look at Taleb’s dentist example and the difficulty of estimating a real trading edge.">
+  <title>Signal and noise · Tim’s Learning Lab</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="masthead wrap"><a href="../../">Tim’s Learning Lab</a><span>Probability · Lab 01</span></header>
+<main class="wrap lesson">
+  <header class="hero">
+    <p class="eyebrow">Fooled by Randomness · Chapter 3</p>
+    <h1>Signal and noise</h1>
+    <p class="dek">How can the same trader have good odds over a year and coin-flip odds over a second?</p>
+  </header>
+  <p>Taleb’s dentist is assumed to earn an average of 15 percentage points a year above Treasury bills, with annual excess-return volatility of 10 percentage points. When I read the table, I wondered whether the odds really tend to 50% as the window shrinks, and to 100% as it grows.</p>
+  <section aria-labelledby="experiment">
+    <h2 id="experiment">Try it</h2>
+    <p>Compare <strong>1 second</strong> and <strong>1 year</strong>, then switch to <strong>Return distribution</strong>. The teal area to the right of zero is the chance of finishing ahead of bills.</p>
+    <p class="links"><a href="chart.html">Open the chart on its own</a><a href="lab.ipynb" download>Download the notebook (.ipynb)</a></p>
+    <iframe class="experiment" src="chart.html" title="Interactive signal-and-noise chart" sandbox="allow-scripts"></iframe>
+  </section>
+  <section aria-labelledby="explanation">
+    <h2 id="explanation">What the model says</h2>
+    <p>The expected excess return grows in proportion to time. With independent shocks, variances add, so the standard deviation grows with the square root of time. The signal shrinks faster than the noise as the window gets shorter. With a fixed positive edge, it outgrows noise as the window gets longer.</p>
+    <p>After one year, the break-even line is 1.5 standard deviations below the mean. Under the model’s normal distribution, 93.32% of outcomes land above that line. Just 50.022% do over one trading second. Exactly zero elapsed time is different: the return is zero, not a coin flip.</p>
+    <p>Set the edge to zero and the curve stays at 50% for every positive horizon. Waiting doesn’t create an edge. These are odds of finishing ahead, not of avoiding a loss along the way.</p>
+  </section>
+  <section aria-labelledby="field-notes">
+    <h2 id="field-notes">Field notes</h2>
+    <article class="field-note">
+      <time datetime="2026-12-17">December 17, 2026</time>
+      <h3>The hard part is knowing the edge</h3>
+      <p>The graph accounts for noise around an assumed signal. It doesn’t tell me whether the dentist actually has a 15% edge. I can measure what he earned; I can only estimate what he can expect to earn. A lucky stretch can look like skill, and an edge that existed in the past might not stick around. The 93% answers “what if the edge is real?” It’s not evidence that it is.</p>
+    </article>
+  </section>
+  <section aria-labelledby="sources">
+    <h2 id="sources">Source and notebook</h2>
+    <p>Nassim Nicholas Taleb, <cite>Fooled by Randomness</cite>, chapter 3, table 3.1. The chart and notebook reproduce the example under independent Gaussian shocks and a 252-day, eight-hour trading year.</p>
+    <p>To run the notebook, open it in a trusted local Jupyter environment, install Plotly if needed, and use <strong>Run All</strong>. No data files or live server are required by the lesson.</p>
+  </section>
+</main>
+<footer class="wrap foot"><a href="../../">All labs</a><span>Tim Grote</span></footer>
+</body>
+</html>
