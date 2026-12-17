@@ -44,12 +44,24 @@ def check(start):
         page.on('request', lambda r: requests.append(r.url))
         assert page.goto(start).ok
         expect(page.get_by_role('heading', level=1)).to_have_text('Tim’s Learning Lab')
+        body = page.locator('body')
+        paper = body.evaluate('e => getComputedStyle(e).backgroundColor')
+        font = body.evaluate('e => getComputedStyle(e).fontFamily')
+        title_font = page.locator('h1').evaluate('e => getComputedStyle(e).fontFamily')
+        card = page.locator('.lab-card').evaluate('e => getComputedStyle(e).backgroundColor')
+        assert paper not in ('rgba(0, 0, 0, 0)', card)
         page.get_by_role('link', name='Signal and noise').click()
         expect(page.get_by_role('heading', level=1)).to_have_text('Signal and noise')
         expect(page.get_by_role('heading', name='The hard part is knowing the edge')).to_be_visible()
         chart = page.frame_locator('iframe.experiment')
         odds = chart.locator('#prob')
         expect(odds).to_have_text('93.319%')
+        expect(body).to_have_css('background-color', paper)
+        expect(page.locator('iframe.experiment')).to_have_css('background-color', paper)
+        expect(chart.locator('body')).to_have_css('background-color', paper)
+        expect(chart.locator('body')).to_have_css('font-family', font)
+        expect(chart.locator('h1')).to_have_css('font-family', title_font)
+        expect(chart.locator('.panel').first).to_have_css('background-color', card)
         before = list(requests)
         chart.get_by_role('button', name='1 second', exact=True).click()
         expect(odds).to_have_text('50.022%')
@@ -79,9 +91,11 @@ def check(start):
         assert sha256(content).digest() == sha256(local.read_bytes()).digest()
         page.get_by_role('link', name='Open the chart on its own').click()
         expect(page.locator('#prob')).to_have_text('93.319%')
+        expect(body).to_have_css('background-color', paper)
+        expect(body).to_have_css('font-family', font)
         assert not errors and not bad, (errors, bad)
         assert {urlsplit(url).netloc for url in requests} == {urlsplit(start).netloc}, requests
-        print(f'PASS: {start} — index, lesson, Field note, graph, mobile, no extra requests, notebook download')
+        print(f'PASS: {start} — index, lesson, Field note, graph, shared theme, mobile, no extra requests, notebook download')
 
 
 if __name__ == '__main__':
